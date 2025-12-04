@@ -1,0 +1,124 @@
+.footer {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    padding-top: var(--spacing-3xl);
+    padding-bottom: var(--spacing-lg);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.topSection {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: var(--spacing-2xl);
+    margin-bottom: var(--spacing-3xl);
+}
+
+.brandCol .logo {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.tagline {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: #a0a0a0;
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+.socials {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.socials a {
+    color: var(--color-white);
+    transition: color 0.3s ease;
+}
+
+.socials a:hover {
+    color: var(--color-primary);
+}
+
+.linksCol h3,
+.contactCol h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.linksCol ul,
+.contactCol ul {
+    list-style: none;
+}
+
+.linksCol li,
+.contactCol li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.linksCol a {
+    color: #d0d0d0;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.linksCol a:hover {
+    color: var(--color-primary);
+}
+
+.contactCol li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: #d0d0d0;
+    font-size: 0.95rem;
+}
+
+.bottomSection {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #808080;
+}
+
+.legalLinks {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.legalLinks a:hover {
+    color: var(--color-white);
+}
+
+@media (max-width: 1024px) {
+    .topSection {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-xl);
+    }
+}
+
+@media (max-width: 640px) {
+    .topSection {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+
+    .bottomSection {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        text-align: center;
+    }
+}
