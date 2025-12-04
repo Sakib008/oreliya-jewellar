@@ -1,0 +1,102 @@
+.hero {
+    position: relative;
+    height: calc(100vh - var(--header-height));
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-background);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    background: radial-gradient(circle at center, transparent 0%, rgba(250, 250, 250, 0.4) 100%);
+    pointer-events: none;
+    /* Allow interaction with 3D scene if needed, but buttons need pointer-events: auto */
+}
+
+.container {
+    text-align: center;
+    max-width: 800px;
+    padding: 0 var(--spacing-lg);
+    pointer-events: auto;
+}
+
+.headline {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.1;
+}
+
+.subheading {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xl);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.ctaGroup {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+.primaryBtn,
+.secondaryBtn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.primaryBtn {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    border: 1px solid var(--color-secondary);
+}
+
+.primaryBtn:hover {
+    background-color: transparent;
+    color: var(--color-secondary);
+}
+
+.secondaryBtn {
+    background-color: transparent;
+    color: var(--color-secondary);
+    border: 1px solid var(--color-secondary);
+}
+
+.secondaryBtn:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+}
+
+@media (max-width: 768px) {
+    .headline {
+        font-size: 2.5rem;
+    }
+
+    .subheading {
+        font-size: 1rem;
+    }
+
+    .ctaGroup {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}

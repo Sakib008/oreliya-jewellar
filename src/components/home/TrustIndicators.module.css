@@ -1,0 +1,71 @@
+.section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--color-background);
+    border-top: 1px solid rgba(201, 167, 96, 0.2);
+    border-bottom: 1px solid rgba(201, 167, 96, 0.2);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-lg);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-xs);
+    /* For scrollbar spacing if needed */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.grid::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-shrink: 0;
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: rgba(201, 167, 96, 0.1);
+    color: var(--color-primary);
+}
+
+.text {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        justify-content: flex-start;
+        padding-left: var(--spacing-lg);
+        padding-right: var(--spacing-lg);
+        margin: 0 calc(-1 * var(--spacing-lg));
+        /* Negative margin to allow full bleed scroll */
+    }
+
+    .item {
+        margin-right: var(--spacing-xl);
+    }
+}
