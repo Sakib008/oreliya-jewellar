@@ -1,8 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { Heart, Eye, ShoppingBag } from 'lucide-react';
+import { Heart, Eye, ShoppingBag, Check } from 'lucide-react';
 import styles from './ProductCard.module.css';
+import { useWishlist } from '@/context/WishlistContext';
+import { useCart } from '@/context/CartContext';
+import { useState } from 'react';
 
 interface ProductCardProps {
     id: string;
@@ -14,24 +17,51 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ id, name, price, originalPrice, image }: ProductCardProps) {
+    const { wishlistIds, toggleWishlist } = useWishlist();
+    const { addItem } = useCart();
+    const [adding, setAdding] = useState(false);
+
+    const isWishlisted = wishlistIds.has(id);
+
+    const handleWishlist = (e: React.MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleWishlist(id);
+    };
+
+    const handleAddToCart = async (e: React.MouseEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setAdding(true);
+        await addItem(id);
+        setAdding(false);
+    };
+
     return (
         <div className={styles.card}>
             <div className={styles.imageContainer}>
                 <div className={styles.imagePlaceholder} style={{ background: image }}></div>
-                {/* In real app, use Next.js Image with hover state */}
 
                 <div className={styles.actions}>
-                    <button className={styles.actionBtn} aria-label="Add to Wishlist">
-                        <Heart size={18} />
+                    <button
+                        className={`${styles.actionBtn} ${isWishlisted ? styles.active : ''}`}
+                        aria-label="Add to Wishlist"
+                        onClick={handleWishlist}
+                    >
+                        <Heart size={18} fill={isWishlisted ? 'currentColor' : 'none'} color={isWishlisted ? '#e53935' : 'currentColor'} />
                     </button>
                     <button className={styles.actionBtn} aria-label="Quick View">
                         <Eye size={18} />
                     </button>
                 </div>
 
-                <button className={styles.addToCartBtn}>
-                    <ShoppingBag size={16} />
-                    Add to Cart
+                <button
+                    className={styles.addToCartBtn}
+                    onClick={handleAddToCart}
+                    disabled={adding}
+                >
+                    {adding ? <Check size={16} /> : <ShoppingBag size={16} />}
+                    {adding ? 'Added' : 'Add to Cart'}
                 </button>
             </div>
 
