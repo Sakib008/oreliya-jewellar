@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import AuthLayout from "@/app/AuthLayout";
 import "./globals.css";
 
 const playfairDisplay = Playfair_Display({
@@ -29,11 +30,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${playfairDisplay.variable} ${inter.variable}`}>
-        <Header />
-        <main style={{ minHeight: 'calc(100vh - 400px)' }}>
-          {children}
-        </main>
-        <Footer />
+        <AuthLayout>
+          <Header />
+          <main style={{ minHeight: 'calc(100vh - 400px)' }}>
+            {children}
+          </main>
+          <Footer />
+        </AuthLayout>
       </body>
     </html>
   );

@@ -1,8 +1,15 @@
+'use client';
+
 import Link from 'next/link';
 import { Search, Heart, ShoppingBag, User } from 'lucide-react';
 import styles from './Header.module.css';
+import { useAuth } from '@/context/AuthContext';
+import { useCart } from '@/context/CartContext';
 
 export default function Header() {
+    const { user } = useAuth();
+    const { cartCount } = useCart();
+
     return (
         <header className={styles.header}>
             <div className={styles.container}>
@@ -28,11 +35,36 @@ export default function Header() {
                         <Heart size={20} />
                     </Link>
                     <Link href="/cart" className={styles.iconBtn} aria-label="Cart">
-                        <ShoppingBag size={20} />
+                        <div style={{ position: 'relative' }}>
+                            <ShoppingBag size={20} />
+                            {cartCount > 0 && (
+                                <span style={{
+                                    position: 'absolute',
+                                    top: '-8px',
+                                    right: '-8px',
+                                    backgroundColor: 'var(--color-secondary)',
+                                    color: 'white',
+                                    fontSize: '10px',
+                                    width: '16px',
+                                    height: '16px',
+                                    borderRadius: '50%',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center'
+                                }}>{cartCount}</span>
+                            )}
+                        </div>
                     </Link>
-                    <Link href="/account" className={styles.iconBtn} aria-label="Account">
-                        <User size={20} />
-                    </Link>
+
+                    {user ? (
+                        <Link href="/account" className={styles.iconBtn} aria-label="Account">
+                            <User size={20} />
+                        </Link>
+                    ) : (
+                        <Link href="/login" className={`${styles.navLink} ${styles.loginLink}`} style={{ marginLeft: '10px' }}>
+                            Login
+                        </Link>
+                    )}
                 </div>
             </div>
         </header>

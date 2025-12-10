@@ -1,7 +1,6 @@
 .page {
-    min-height: calc(100vh - var(--header-height));
-    background-color: var(--color-background);
-    padding: var(--spacing-3xl) 0;
+    padding: var(--spacing-2xl) 0;
+    min-height: 60vh;
 }
 
 .container {
@@ -12,149 +11,138 @@
 
 .title {
     font-family: var(--font-heading);
-    font-size: 3rem;
+    font-size: 2.5rem;
     color: var(--color-secondary);
     margin-bottom: var(--spacing-2xl);
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
+    text-align: center;
 }
 
-.content {
+.layout {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: var(--spacing-2xl);
 }
 
-.itemsSection {
+.cartItems {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
 }
 
-.cartItem {
-    background-color: var(--color-white);
-    padding: var(--spacing-lg);
-    border-radius: var(--radius-md);
+.item {
     display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border: 1px solid #eee;
+    border-radius: var(--radius-md);
     align-items: center;
-    gap: var(--spacing-lg);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.itemImage {
-    width: 100px;
-    height: 100px;
+.imagePlaceholder {
+    width: 80px;
+    height: 80px;
     border-radius: var(--radius-sm);
     flex-shrink: 0;
 }
 
-.itemDetails {
+.info {
     flex: 1;
 }
 
-.itemDetails h3 {
+.itemName {
     font-family: var(--font-heading);
-    font-size: 1.2rem;
+    font-size: 1.125rem;
     color: var(--color-secondary);
-    margin-bottom: var(--spacing-xs);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 4px;
 }
 
 .itemPrice {
-    font-family: var(--font-body);
-    color: #888;
+    font-weight: 600;
+    color: var(--color-secondary);
 }
 
-.quantityControl {
+.metal {
+    font-size: 0.875rem;
+    color: #666;
+    text-transform: capitalize;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--spacing-sm);
+}
+
+.quantity {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
-    background-color: var(--color-background);
+    gap: 8px;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
     padding: 4px;
-    border-radius: var(--radius-sm);
 }
 
-.quantityControl button {
-    width: 32px;
-    height: 32px;
+.quantity button {
+    background: none;
     border: none;
-    background-color: var(--color-white);
-    border-radius: var(--radius-sm);
     cursor: pointer;
-    font-weight: 600;
-    transition: background-color 0.2s ease;
+    padding: 4px;
+    display: flex;
+    align-items: center;
 }
 
-.quantityControl button:hover {
-    background-color: var(--color-primary);
-    color: var(--color-white);
-}
-
-.quantityControl span {
-    font-family: var(--font-body);
-    font-weight: 600;
-    min-width: 30px;
-    text-align: center;
-}
-
-.itemTotal {
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: var(--color-secondary);
+.quantity button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
 }
 
 .removeBtn {
     background: none;
     border: none;
-    color: var(--color-error);
     cursor: pointer;
-    padding: 8px;
-    border-radius: var(--radius-sm);
-    transition: background-color 0.2s ease;
+    color: #e53935;
+    padding: 4px;
 }
 
-.removeBtn:hover {
-    background-color: rgba(155, 17, 30, 0.1);
+.itemTotal {
+    min-width: 100px;
+    text-align: right;
+    font-weight: 600;
 }
 
+/* Summary */
 .summary {
-    background-color: var(--color-white);
+    background-color: #f9f9f9;
     padding: var(--spacing-xl);
     border-radius: var(--radius-lg);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     height: fit-content;
-    position: sticky;
-    top: calc(var(--header-height) + var(--spacing-lg));
 }
 
-.summary h2 {
+.summary h3 {
     font-family: var(--font-heading);
     font-size: 1.5rem;
-    color: var(--color-secondary);
     margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid #ddd;
+    padding-bottom: var(--spacing-md);
 }
 
 .summaryRow {
     display: flex;
     justify-content: space-between;
-    font-family: var(--font-body);
-    margin-bottom: var(--spacing-md);
-    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+    color: #555;
 }
 
-.summaryRow.total {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--color-secondary);
+.total {
+    margin-top: var(--spacing-lg);
     padding-top: var(--spacing-md);
-    border-top: 2px solid #e0e0e0;
-    margin-top: var(--spacing-md);
-}
-
-.free {
-    color: var(--color-success);
-    font-weight: 600;
+    border-top: 1px solid #ddd;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-secondary);
 }
 
 .checkoutBtn {
@@ -163,28 +151,52 @@
     background-color: var(--color-secondary);
     color: var(--color-white);
     border: none;
-    border-radius: var(--radius-sm);
-    font-family: var(--font-body);
+    border-radius: var(--radius-md);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
     margin-top: var(--spacing-lg);
-    transition: all 0.3s ease;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
 }
 
 .checkoutBtn:hover {
-    background-color: var(--color-primary);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(201, 167, 96, 0.3);
+    opacity: 0.9;
 }
 
-@media (max-width: 900px) {
-    .content {
+.empty {
+    text-align: center;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.empty h2 {
+    font-size: 2rem;
+    color: var(--color-secondary);
+}
+
+.btn {
+    padding: 12px 24px;
+    background-color: var(--color-secondary);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+}
+
+@media (max-width: 768px) {
+    .layout {
         grid-template-columns: 1fr;
     }
 
-    .summary {
-        position: static;
+    .item {
+        flex-wrap: wrap;
+    }
+
+    .itemTotal {
+        width: 100%;
+        text-align: right;
+        margin-top: 8px;
     }
 }
